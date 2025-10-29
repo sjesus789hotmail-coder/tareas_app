@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% if task %}{% set title_page = "Editar tarea" %}{% else %}{% set title_page = "Nueva tarea" %}{% endif %}
+{% block title %}{{ title_page }}{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h1 class="h5 mb-3">{{ title_page }}</h1>
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label">Título</label>
+        <input type="text" name="title" class="form-control" value="{{ task.title if task else '' }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea name="description" class="form-control" rows="3">{{ task.description if task else '' }}</textarea>
+      </div>
+      <button class="btn btn-success">{{ "Actualizar" if task else "Crear" }}</button>
+      <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

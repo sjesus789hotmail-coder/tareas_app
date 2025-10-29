@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Inicio - Tareas App{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Tareas públicas recientes</h1>
+
+<div class="list-group">
+  {% for t in tasks %}
+    <div class="list-group-item">
+      <div class="d-flex justify-content-between">
+        <div>
+          <h5 class="mb-1">{{ t.title }} {% if t.completed %}<span class="badge bg-success">Completada</span>{% endif %}</h5>
+          <p class="mb-1">{{ t.description }}</p>
+          <small>Autor: {{ t.username }} — {{ t.created_at }}</small>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <p>No hay tareas aún.</p>
+  {% endfor %}
+</div>
+{% endblock %}
